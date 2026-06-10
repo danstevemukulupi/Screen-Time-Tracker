@@ -1,0 +1,20 @@
+Feature: User can manually add screen time trackers 
+
+   Scenario: Add a screen time trackers
+       Given I am on the Screen Time Trackers
+       When I follow "Add New Session" 
+       Then I should be on the Create New Screen Time Trackers page
+       When I fill in "App Name" with "Instagram"
+       When I fill in "Duration (minutes)" with "55"
+       When I fill in "Category" with "Social" 
+       When I fill in "Date" with "11-04-2026"
+       And I press "Create Tracker"
+       And I should see "Instagram"
+       And I should see "55"
+       And I should see "Social"
+       And I should see "2026-04-11"
+
+  
+
+
+

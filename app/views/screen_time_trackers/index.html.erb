@@ -1,0 +1,316 @@
+
+<script src='https://kit.fontawesome.com/a076d05399.js' crossorigin='anonymous'></script> 
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style> 
+
+div { 
+
+border: 1px solid #4CAF50; 
+border-style: solid;
+padding: 15px;
+box-sizing: border-box;
+
+
+
+} 
+
+.class1 {
+position: left; 
+color: white; 
+background-color: #0077b6; 
+
+
+} 
+
+div.main{ 
+border-style: solid; 
+
+ 
+ 
+
+}
+
+
+
+table { 
+font-family: Arial, Helvetica, sans-serif; 
+border-collapse: collapse; 
+width: 100%; 
+border: 1px solid #ddd; 
+
+
+} 
+
+td, th { 
+border: 1px solid #ddd; 
+padding: 8px; 
+border-bottom: 1px solid #ddd;
+border-left: none;
+border-right: none;
+padding: 8px;
+
+} 
+
+tr:nth-child(even){background-color: white;} 
+
+tr:hover {background-color: #ddd;} 
+
+th { 
+
+padding-top: 12px; 
+padding-bottom: 12px; 
+text-align: left; 
+background-color: #f8f9fa; 
+color:#999999; }
+
+
+duration { 
+position: left; 
+
+} 
+
+
+.edit-icon { 
+
+font-size: 20px; 
+color: white; 
+/* inside */ -webkit-text-stroke: 1.5px blue; /* border */ 
+
+}
+
+.delete-icon { 
+
+font-size:20px; 
+color:red; 
+
+} 
+
+.view-icon { 
+
+font-size: 20px; 
+color: transparent; 
+/* makes inside empty */ -webkit-text-stroke: 1.5px blue; /* creates blue outline */ }
+
+
+.button {
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: left;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+}
+.recent {
+
+  color: black;
+ 
+  text-align: left;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 20px;
+  margin: 4px 2px;
+  cursor: pointer;
+
+}
+
+
+
+
+
+
+.duration {
+background-color: lightgray;
+position: right;
+}
+
+.date {
+background-color:  lightgray;
+position: right;
+
+}
+
+
+.addNewSession { 
+margin-left: auto; 
+display: block;
+background-color: #0077b6;
+color: white;
+
+}
+
+
+.duration,
+.date {
+  float: right;
+  margin-left: 10px;
+}
+
+
+
+
+.class1, .class2 {
+  display: inline-block;
+  width: 48%;
+  margin: 10px 6px;
+  
+ 
+  
+}
+  
+
+.filter {
+color: white;
+
+}
+
+.filterbutton{
+background-color:#0077b6;
+color: white;
+}
+
+.class {
+color:  #0077b6;
+}
+
+</style> 
+
+ 
+
+<div class= "main"> 
+
+<h1 class="class">CleoGuy</h1> 
+<h3>Screen Time Tracker</h3> 
+
+<button class="addNewSession">
+<%= link_to "+ Add New Session", new_screen_time_tracker_path %>
+</button>
+
+<br>
+<br>
+
+<div class= "class1"> 
+<h5>Total Time Today</h5>
+
+<h5 id="duration">
+
+<% hours = @total_duration / 60 %>
+<% minutes = @total_duration % 60 %>
+<% if hours > 0 %>
+    <%= "#{hours}h #{minutes}m" %>
+<% else %>
+   <%= "#{minutes}m" %>
+<% end %>
+
+</h5> 
+
+<h5>Based on <%= @today.strftime("%Y-%m-%d") %> </h5> 
+
+</div>
+
+<div class= "class2"> 
+<h5>Filters & Sorting</h5> 
+<h5>
+<br>
+
+<form method="get">
+
+  <input type="text" name="app_name" id="app_name" placeholder="App Name">
+
+  <input type="date" name="date" id="date">
+
+  <select name="category">
+    <option value="">Category</option>
+    <% @categories.each do |cat| %>
+      <option value="<%= cat %>"><%= cat %></option>
+    <% end %>
+  </select>
+
+  <select name="sorting_by">
+    <option value="">Sort By</option>
+    <option value="duration" <%= "selected" if params[:sorting_by] == "duration" %>>Duration</option>
+    <option value="date" <%= "selected" if params[:sorting_by] == "date" %>>Date</option>
+  </select>
+
+  <button class="filterbutton" type="submit">
+    <i class="fas fa-sort filter"></i> Apply
+  </button>
+
+
+ <%= button_to screen_time_trackers_path, class: "filterbutton" do %>
+  <i class="fa fa-refresh"></i> Reset
+ <% end %>
+
+  </form>
+
+
+
+   
+
+</h5>
+
+</div> 
+<br>
+
+<h1 class="recent">Recent Sessions</h1> 
+ 
+<table> 
+
+<tr>
+
+<th>App Name</th> 
+<th>Category</th> 
+<th>Duration</th> 
+<th>Date</th> 
+<th>Actions</th> 
+
+
+</tr> 
+
+<% @screen_time_trackers.each do |screen_time_tracker|%>
+
+<tr> 
+
+<td><%= screen_time_tracker.app_name %></td> 
+<td><%= screen_time_tracker.category %></td> 
+<td><%= screen_time_tracker.duration %>m</td>
+<td><%= screen_time_tracker.date %></td> 
+<td> 
+
+<%= link_to  screen_time_tracker, class: "view-icon" do %>
+    <i class="fa fa-eye"></i>
+  <% end %>
+
+<%= link_to edit_screen_time_tracker_path(screen_time_tracker), class: "edit-icon" do %>
+    <i class="fas fa-pen"></i>
+    <% end %> 
+
+
+
+<%= link_to screen_time_tracker, method: :delete, data: { confirm: "Are you sure?" }, class: "delete-icon" do %>
+    <i class="fa fa-trash"></i>
+  <% end %>
+
+</td>
+
+</tr> 
+<% end %>
+
+</table>
+
+
+</div> 
+
+
+
+
+
+
+
+
+

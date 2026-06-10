@@ -1,0 +1,2 @@
+module ScreenTimeTrackersHelper
+end

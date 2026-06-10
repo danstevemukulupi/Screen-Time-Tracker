@@ -1,0 +1,38 @@
+Feature: Screen Time Tracker Filtering and Sorting
+
+  As a user
+  I want to filter screen time records by app name, date, and category
+  And sort results by duration or date
+  So that I can analyse my daily app usage effectively
+
+  Background:
+    Given the following screen time records exist:
+      | name     | category | duration | date       |
+      | YouTube  | Video    | 50      | 2026-04-10 |
+      | Chrome   | Browser  | 40       | 2026-04-10 |
+      | Spotify  | Music    | 30       | 2026-04-10 |
+      | Instagram| Social   | 55      | 2026-04-11 |
+
+  Scenario: Sort apps by total duration (highest to lowest)
+    When I visit the screen time tracker page
+    And I filter by:
+      | name     |  |
+      | date     |  |
+      | category |  |
+    And I select sort by "duration"
+    And I click "Apply"
+    Then I should see the results sorted by highest duration first
+    And I should see "Instagram" before "YouTube"
+
+  Scenario: Filter by non-existing app and sort by date (sad path)
+    When I visit the screen time tracker page
+    And I filter by:
+      | name     | TikTok |
+      | date     | 2026-05-01 |
+      | category | Social |
+    And I select sort by "date"
+    And I click "Apply"
+    Then I should see no screen time records found
+    And I should see a message "No matching records"
+
+    

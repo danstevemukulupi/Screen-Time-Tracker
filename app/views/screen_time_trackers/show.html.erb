@@ -1,0 +1,88 @@
+<%#<p style="color: green"><%= notice %></p>
+
+
+<%#<h1> <%= render @screen_time_tracker %> </h1>
+
+<div>
+  <%#<%= link_to "Edit this screen time tracker", edit_screen_time_tracker_path(@screen_time_tracker) %> 
+  <%#|
+  <%#<%= link_to "Back to screen time trackers", screen_time_trackers_path %>
+
+  <%# <%= button_to "Delete", @screen_time_tracker, method: :delete %>
+</div>
+
+
+<%# %>
+
+<!DOCTYPE html> 
+
+<html> 
+<head> 
+<style> 
+
+.container 
+{ display: grid; grid-template-columns: auto auto; 
+background-color: lightgray; 
+padding: 20px; } 
+
+.container div 
+
+{ background-color: #f1f1f1; 
+border: 1px solid black; padding: 10px; 
+font-size: 30px; 
+
+text-align: center; } 
+
+.app-name{
+
+text-color: blue;
+}
+
+.app-name {
+color: darkblue;
+}
+
+.category {
+color: darkblue;
+}
+
+
+.button-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+
+</style> 
+</head> 
+<body> 
+
+<div class="button-container">
+  <button><%= link_to "Back to List", screen_time_trackers_path %></button>
+  <button><%= link_to "Edit Session", edit_screen_time_tracker_path(@screen_time_tracker) %></button>
+</div>
+
+<br>
+<div class="container">
+
+<h1 class="app-name"><%= @screen_time_tracker.app_name %></h1>
+
+<h1 class= "category"><%= @screen_time_tracker.category %></h1> 
+
+
+<p>Duration <%= @screen_time_tracker.duration %></p>
+<p>Date <%= @screen_time_tracker.date %></p>
+<p>Category <%= @screen_time_tracker.category %></p>
+<p>Reference ID</p>
+
+</div> 
+
+<p>
+ <%= button_to "Destroy this screen time tracker", @screen_time_tracker, method: :delete %>
+</p>
+
+
+</body> 
+</html>
+
+
